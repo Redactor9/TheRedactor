@@ -2199,3 +2199,96 @@ textarea:focus-visible {
     gap: 16px;
   }
 }
+
+/* Roadmap */
+.road {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: clamp(48px, 8vh, 96px) var(--gutter);
+}
+.road h2 {
+  max-width: 18ch;
+}
+.road__grid {
+  list-style: none;
+  margin: clamp(28px, 5vh, 48px) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.road__col {
+  padding: 22px 20px 24px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: #ffffff08;
+}
+.road__col--now {
+  border-color: transparent;
+  background: linear-gradient(var(--card), var(--card)) padding-box, var(--grad) border-box;
+  box-shadow: 0 0 60px #7a6bff2e;
+}
+.road__tag {
+  display: inline-block;
+  font: 500 11.5px/1 var(--crt);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 8px 11px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+}
+.road__col--shipped .road__tag {
+  color: var(--up);
+  border-color: #14f19555;
+}
+.road__col--now .road__tag {
+  color: #06060a;
+  background: var(--grad);
+  border-color: transparent;
+}
+.road__col h3 {
+  margin: 16px 0 14px;
+  font: 600 20px/1.2 var(--sans);
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.road__col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.road__col ul li {
+  display: grid;
+  grid-template-columns: 16px 1fr;
+  gap: 10px;
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+.road__mark {
+  width: 14px;
+  height: 14px;
+  margin-top: 4px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink-3);
+}
+.road__col ul li.is-done {
+  color: var(--ink);
+}
+.road__col ul li.is-done .road__mark {
+  border-color: var(--up);
+  background: var(--up) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2306060a' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 10px no-repeat;
+}
+@media (max-width: 1040px) {
+  .road__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 620px) {
+  .road__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

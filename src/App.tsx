@@ -4,6 +4,7 @@ import Ca from './Ca'
 import Desk, { COUNTRIES, Win } from './Desk'
 import type { Auth } from './api'
 import { REGULATORS } from './data/regulators'
+import { ROADMAP } from './data/roadmap'
 import { TARGETS } from './data/targets'
 import { loadFile, saveFile } from './storage'
 import { CATEGORY_LABEL, COUNTRY_NAMES } from './types'
@@ -256,6 +257,7 @@ export default function App() {
           <a href="#desk">Country sweep</a>
           <a href="#coverage">Coverage</a>
           <a href="#access">Access</a>
+          <a href="#roadmap">Roadmap</a>
           <a href="#faq">FAQ</a>
           <a href="https://x.com/Redactf4ryou" target="_blank" rel="noopener noreferrer">
             X ↗
@@ -610,6 +612,30 @@ export default function App() {
               )}
             </div>
           </Win>
+        </section>
+
+        <section className="road" id="roadmap">
+          <p className="eyebrow">Roadmap</p>
+          <h2>What is shipped, what comes next.</h2>
+          <ol className="road__grid">
+            {ROADMAP.map((ph) => (
+              <li key={ph.label} className={`road__col road__col--${ph.state}`}>
+                <p className="road__tag">{ph.label}</p>
+                <h3>{ph.title}</h3>
+                <ul>
+                  {ph.items.map((it) => (
+                    <li key={it.text} className={it.done ? 'is-done' : undefined}>
+                      <span className="road__mark" aria-hidden="true" />
+                      <span>
+                        {it.text}
+                        {it.done && <span className="sr-only"> (done)</span>}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ol>
         </section>
 
         <section className="faq" id="faq">
