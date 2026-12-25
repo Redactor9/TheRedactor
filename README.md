@@ -50,3 +50,7 @@ The site alone runs with `npm run dev`. The server functions need the variables 
 ## Source contacts
 
 Privacy contacts change. Each one was read on the operator's own site or in an official data broker registry in December 2026. Corrections are welcome through an issue.
+
+## White paper
+
+[REDACT White Paper v1.0](public/whitepaper.pdf) (25 December 2026). Roadmap: [ROADMAP.md](ROADMAP.md).

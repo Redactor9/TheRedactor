@@ -258,6 +258,9 @@ export default function App() {
           <a href="#coverage">Coverage</a>
           <a href="#access">Access</a>
           <a href="#roadmap">Roadmap</a>
+          <a href="/whitepaper.pdf" target="_blank" rel="noopener noreferrer">
+            White paper ↗
+          </a>
           <a href="#faq">FAQ</a>
           <a href="https://x.com/Redactf4ryou" target="_blank" rel="noopener noreferrer">
             X ↗
@@ -712,6 +715,9 @@ export default function App() {
         <a className="foot__x" href="https://github.com/Redactor9/TheRedactor" target="_blank" rel="noopener noreferrer">
           Read the code on GitHub ↗
         </a>
+            <a className="foot__x" href="/whitepaper.pdf" target="_blank" rel="noopener noreferrer">
+              Read the white paper ↗
+            </a>
         <Ca />
         <p className="foot__legal">
           <Logo /> · Removal requests for the United States, the United Kingdom, France, Spain, Germany and Italy · Not a law firm · No
