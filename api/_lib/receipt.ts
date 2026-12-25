@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto'
 import { env } from './core.js'
 
 const MEMO = new PublicKey('MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr')
-const rpc = () => env('SOLANA_RPC') || env('VITE_SOLANA_RPC') || 'https://solana-rpc.publicnode.com'
+const rpcs = (): string[] => [env('SOLANA_RPC'), env('VITE_SOLANA_RPC'), 'https://api.mainnet-beta.solana.com', 'https://solana-rpc.publicnode.com'].filter(Boolean)
 
 /** The project's own wallet, used only to pay the network fee of each receipt. */
 function signer(): Keypair | null {
@@ -32,26 +32,44 @@ export function receiptMemo(letterBody: string, sentAt: string, count = 1): stri
 export async function writeReceipt(memo: string): Promise<string | null> {
   const payer = signer()
   if (!payer) return null
-  try {
-    const conn = new Connection(rpc(), 'confirmed')
-    const tx = new Transaction().add(new TransactionInstruction({ programId: MEMO, keys: [{ pubkey: payer.publicKey, isSigner: true, isWritable: false }], data: Buffer.from(memo, 'utf8') }))
-    tx.feePayer = payer.publicKey
-    tx.recentBlockhash = (await conn.getLatestBlockhash('confirmed')).blockhash
-    tx.sign(payer)
-    return await conn.sendRawTransaction(tx.serialize(), { maxRetries: 3 })
-  } catch {
-    return null
+  for (const url of rpcs()) {
+    try {
+      const conn = new Connection(url, 'confirmed')
+      const tx = new Transaction().add(new TransactionInstruction({ programId: MEMO, keys: [{ pubkey: payer.publicKey, isSigner: true, isWritable: false }], data: Buffer.from(memo, 'utf8') }))
+      tx.feePayer = payer.publicKey
+      tx.recentBlockhash = (await conn.getLatestBlockhash('confirmed')).blockhash
+      tx.sign(payer)
+      return await conn.sendRawTransaction(tx.serialize(), { maxRetries: 3 })
+    } catch {
+      // try the next RPC
+    }
   }
+  return null
 }
 
-/** How many receipts the project wallet has written (up to 1000, enough for a public counter). */
-export async function receiptCount(): Promise<number | null> {
+/**
+ * What the project wallet has receipted (last 1000 transactions, enough for a public counter):
+ * how many sends, and how many requests they carried. Only this project's own memos are counted,
+ * so a transfer that funds the wallet is not.
+ */
+export async function receiptCount(): Promise<{ receipts: number; requests: number } | null> {
   const payer = signer()
   if (!payer) return null
-  try {
-    const sigs = await new Connection(rpc(), 'confirmed').getSignaturesForAddress(payer.publicKey, { limit: 1000 })
-    return sigs.filter((s) => s.err === null).length
-  } catch {
-    return null
+  for (const url of rpcs()) {
+    try {
+      const sigs = await new Connection(url, 'confirmed').getSignaturesForAddress(payer.publicKey, { limit: 1000 })
+      let receipts = 0
+      let requests = 0
+      for (const s of sigs) {
+        const m = s.err === null && s.memo ? /REDACT\|1\|[^|]+\|(\d+)\|[0-9a-f]{64}/.exec(s.memo) : null
+        if (!m) continue
+        receipts += 1
+        requests += Math.min(Number(m[1]) || 1, 200)
+      }
+      return { receipts, requests }
+    } catch {
+      // try the next RPC
+    }
   }
+  return null
 }

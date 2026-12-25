@@ -98,13 +98,13 @@ export default function App() {
   const [autoReady, setAutoReady] = useState(false)
   const [agentUrl, setAgentUrl] = useState('')
   const [runSignal, setRunSignal] = useState(0)
-  const [chain, setChain] = useState<{ wallet: string; receipts: number } | null>(null)
+  const [chain, setChain] = useState<{ wallet: string; requests: number } | null>(null)
 
   useEffect(() => {
     fetch('/api/stats')
       .then((r) => r.json())
-      .then((x: { wallet?: string | null; receipts?: number | null }) => {
-        if (x.wallet && typeof x.receipts === 'number') setChain({ wallet: x.wallet, receipts: x.receipts })
+      .then((x: { wallet?: string | null; requests?: number | null }) => {
+        if (x.wallet && typeof x.requests === 'number') setChain({ wallet: x.wallet, requests: x.requests })
       })
       .catch(() => undefined)
   }, [])
@@ -397,8 +397,13 @@ export default function App() {
           {!gateOpen && sealed}
           {chain && (
             <p className="chainline">
-              <strong>{fmt(chain.receipts)}</strong> {chain.receipts === 1 ? 'send' : 'sends'} receipted on Solana. Every request the agent sends
-              leaves a dated fingerprint on chain, with no personal data in it.{' '}
+              {chain.requests > 0 && (
+                <>
+                  <strong>{fmt(chain.requests)}</strong> erasure {chain.requests === 1 ? 'request' : 'requests'} sent, each one receipted on
+                  Solana.{' '}
+                </>
+              )}
+              Every request the agent sends leaves a dated fingerprint on chain, with no personal data in it.{' '}
               <a href={`https://solscan.io/account/${chain.wallet}`} target="_blank" rel="noopener noreferrer">
                 See the receipts ↗
               </a>
