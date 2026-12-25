@@ -2292,3 +2292,10 @@ textarea:focus-visible {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+/* Mid-width screens: the menu drops two secondary links so the wallet button stays on screen. */
+@media (max-width: 1240px) {
+  .nav__links a[href='#how'],
+  .nav__links a[href='#coverage'] {
+    display: none;
+  }
+}
