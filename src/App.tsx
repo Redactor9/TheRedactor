@@ -260,6 +260,9 @@ export default function App() {
           <a href="https://x.com/Redactf4ryou" target="_blank" rel="noopener noreferrer">
             X ↗
           </a>
+          <a href="https://github.com/Redactor9/TheRedactor" target="_blank" rel="noopener noreferrer">
+            GitHub ↗
+          </a>
         </div>
         {walletButton}
       </nav>
@@ -674,6 +677,9 @@ export default function App() {
         </a>
         <a className="foot__x" href="https://x.com/Redactf4ryou" target="_blank" rel="noopener noreferrer">
           Follow @Redactf4ryou on X ↗
+        </a>
+        <a className="foot__x" href="https://github.com/Redactor9/TheRedactor" target="_blank" rel="noopener noreferrer">
+          Read the code on GitHub ↗
         </a>
         <Ca />
         <p className="foot__legal">
